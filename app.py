@@ -128,6 +128,17 @@ price_function = {
 }
 tools = [{"type": "function", "function": price_function}]
 
+CSS = """
+.message-row .message.user, .message-row.user-row .message {
+    background: #e8d5a3 !important; border-color: #e8d5a3 !important;   /* your messages: gold */
+}
+.message-row .message.bot, .message-row.bot-row .message {
+    background: #ede9e3 !important; border-color: #ede9e3 !important;   /* Zoomie: off-white */
+}
+.message-row .message, .message-row .message * { color: #111111 !important; }   /* dark text */
+.message-row .message code { background: #d8d3c8 !important; }
+"""
+
 
 welcome = "Hello, I'm Zoomie, the flight search assistant for Zoom Airlines. How can I help?"
 
@@ -136,7 +147,7 @@ with gr.Blocks(title="Zoomie") as demo:
         value=[{"role": "assistant", "content": welcome}], height=450))
 
 port = os.getenv("PORT")
-demo.launch(server_name="0.0.0.0" if port else "127.0.0.1",
+demo.launch(css= CSS, server_name="0.0.0.0" if port else "127.0.0.1",
             server_port=int(port or 7860))
 
 
